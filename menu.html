@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food, LLC - Premium Dining</title>
+  
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #ff6b6b;
+      --primary-dark: #ee5a5a;
+      --secondary: #4ecdc4;
+      --dark: #2c3e50;
+      --light: #f8f9fa;
+      --gray: #6c757d;
+      --light-gray: #e9ecef;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      background-color: #fff;
+      padding-top: 0;
+      overflow-x: hidden;
+    }
+    
+    /* ================= NAVBAR ================= */
+    .navbar {
+      background-color: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 15px 0;
+      transition: all 0.3s ease;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .navbar.scrolled {
+      padding: 10px 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 28px;
+      color: var(--primary) !important;
+      display: flex;
+      align-items: center;
+    }
+    
+    .navbar-brand i {
+      margin-right: 10px;
+      font-size: 24px;
+    }
+    
+    .nav-link {
+      font-weight: 600;
+      color: var(--dark) !important;
+      margin: 0 10px;
+      transition: color 0.3s ease;
+    }
+    
+    .nav-link:hover {
+      color: var(--primary) !important;
+    }
+    
+    /* Mobile menu button */
+    .navbar-toggler {
+      border: none;
+      padding: 8px 12px;
+      font-size: 1.2rem;
+    }
+    
+    .navbar-toggler:focus {
+      box-shadow: none;
+    }
+    
+    /* Mobile menu dropdown */
+    #mobile-menu {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      margin-top: 10px;
+      display: none;
+    }
+    
+    #mobile-menu.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .mobile-menu-item {
+      display: block;
+      padding: 15px 20px;
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      border-bottom: 1px solid var(--light-gray);
+      transition: all 0.2s ease;
+    }
+    
+    .mobile-menu-item:hover {
+      background-color: var(--light);
+      color: var(--primary);
+      padding-left: 25px;
+    }
+    
+    .mobile-menu-item:last-child {
+      border-bottom: none;
+    }
+    
+    .mobile-menu-item i {
+      margin-right: 10px;
+      width: 20px;
+      text-align: center;
+    }
+    
+    /* ================= HERO SECTION ================= */
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 120px 0;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      opacity: 0.9;
+    }
+    
+    .hero-btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .hero-btn:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-3px);
+      color: white;
+      box-shadow: 0 10px 20px rgba(255, 107, 107, 0.2);
+    }
+    
+    /* ================= MAIN MENU SECTION ================= */
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    
+    .section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--dark);
+      position: relative;
+      display: inline-block;
+      padding-bottom: 15px;
+    }
+    
+    .section-title h2:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background-color: var(--primary);
+    }
+    
+    /* Food cards */
+    .food-card {
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      margin-bottom: 30px;
+      height: 100%;
+      border: none;
+    }
+    
+    .food-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    }
+    
+    .food-img {
+      height: 220px;
+      overflow: hidden;
+    }
+    
+    .food-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .food-card:hover .food-img img {
+      transform: scale(1.05);
+    }
+    
+    .food-content {
+      padding: 25px;
+    }
+    
+    .food-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--dark);
+      margin-bottom: 15px;
+    }
+    
+    .food-price {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+    }
+    
+    .food-desc {
+      color: var(--gray);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    
+    .order-btn {
+      background-color: var(--light);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .order-btn:hover {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    /* Back to top button */
+    .back-top {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    
+    .back-top:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+    
+    .back-top i {
+      margin-right: 8px;
+    }
+    
+    /* ================= LONG SECTION ================= */
+    .long-section {
+      background-color: var(--light);
+      padding: 80px 0;
+      margin: 80px 0;
+      border-top: 1px solid var(--light-gray);
+      border-bottom: 1px solid var(--light-gray);
+    }
+    
+    .long-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--dark);
+      margin-bottom: 30px;
+    }
+    
+    .long-section p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 25px;
+      color: var(--gray);
+    }
+    
+    .long-section-img {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+    
+    .long-section-img img {
+      width: 100%;
+      height: auto;
+    }
+    
+    /* ================= FOOTER ================= */
+    .footer {
+      background-color: var(--dark);
+      color: white;
+      padding: 60px 0 30px;
+    }
+    
+    .footer h5 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 25px;
+    }
+    
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+    
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: white;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+    
+    .social-icons a:hover {
+      background-color: var(--primary);
+      transform: translateY(-5px);
+    }
+    
+    .copyright {
+      text-align: center;
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+    
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero {
+        padding: 80px 0;
+      }
+      
+      .section-title h2 {
+        font-size: 2rem;
+      }
+      
+      .food-card {
+        margin-bottom: 25px;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .section-title h2 {
+        font-size: 1.8rem;
+      }
+      
+      .food-content {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="fas fa-utensils"></i> Food, LLC
+      </a>
+      
+      <button class="navbar-toggler" type="button" id="menu-btn">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#menu">Menu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Mobile dropdown menu -->
+      <div id="mobile-menu" class="mt-2">
+        <a href="#chicken" class="mobile-menu-item">
+          <i class="fas fa-drumstick-bite"></i> Chicken
+        </a>
+        <a href="#beef" class="mobile-menu-item">
+          <i class="fas fa-hamburger"></i> Beef
+        </a>
+        <a href="#sushi" class="mobile-menu-item">
+          <i class="fas fa-fish"></i> Sushi
+        </a>
+        <a href="#about" class="mobile-menu-item">
+          <i class="fas fa-info-circle"></i> About Us
+        </a>
+        <a href="#contact" class="mobile-menu-item">
+          <i class="fas fa-phone-alt"></i> Contact
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="hero" id="home">
+    <div class="container">
+      <h1>Exquisite Culinary Experience</h1>
+      <p>At Food, LLC, we bring you the finest dishes crafted with passion and the freshest ingredients. From traditional favorites to innovative creations, every meal is a masterpiece.</p>
+      <a href="#menu" class="hero-btn">View Our Menu</a>
+    </div>
+  </section>
+
+  <!-- ================= MAIN MENU SECTION ================= -->
+  <section id="menu" class="py-5">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Specialties</h2>
+        <p class="text-muted">Discover our most popular dishes</p>
+      </div>
+      
+      <div class="row">
+        <!-- CHICKEN -->
+        <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+          <div class="food-card" id="chicken">
+            <div class="food-img">
+              <img src="https://images.unsplash.com/photo-1562967914-608f82629710?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80" alt="Chicken Dish">
+            </div>
+            <div class="food-content">
+              <h3 class="food-title">Grilled Chicken Supreme</h3>
+              <div class="food-price">$18.99</div>
+              <p class="food-desc">Tender chicken breast marinated with Mediterranean herbs, grilled to perfection and served with roasted vegetables and lemon butter sauce.</p>
+              <a href="#order" class="order-btn">Order Now</a>
+              <a href="#top" class="back-top"><i class="fas fa-arrow-up"></i> Back To Top</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- BEEF -->
+        <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+          <div class="food-card" id="beef">
+            <div class="food-img">
+              <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Beef Dish">
+            </div>
+            <div class="food-content">
+              <h3 class="food-title">Prime Rib Steak</h3>
+              <div class="food-price">$26.99</div>
+              <p class="food-desc">Aged prime rib steak cooked to your preference, served with truffle mashed potatoes, grilled asparagus, and red wine reduction.</p>
+              <a href="#order" class="order-btn">Order Now</a>
+              <a href="#top" class="back-top"><i class="fas fa-arrow-up"></i> Back To Top</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- SUSHI -->
+        <div class="col-lg-4 col-md-12 col-sm-12 mb-4">
+          <div class="food-card" id="sushi">
+            <div class="food-img">
+              <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2127&q=80" alt="Sushi Dish">
+            </div>
+            <div class="food-content">
+              <h3 class="food-title">Chef's Special Sushi Platter</h3>
+              <div class="food-price">$22.99</div>
+              <p class="food-desc">An assortment of the freshest nigiri, sashimi, and specialty rolls prepared by our master sushi chef. Includes tuna, salmon, eel, and more.</p>
+              <a href="#order" class="order-btn">Order Now</a>
+              <a href="#top" class="back-top"><i class="fas fa-arrow-up"></i> Back To Top</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LONG SECTION ================= -->
+  <section class="long-section" id="about">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <h2>Our Story & Commitment</h2>
+          <p>Founded in 2010, Food, LLC began as a small family restaurant with a passion for creating memorable dining experiences. Over the years, we've grown into a culinary destination known for our innovative approach to traditional cuisine.</p>
+          <p>Our philosophy is simple: source the finest ingredients, respect traditional cooking methods while embracing innovation, and provide exceptional service in a warm, welcoming atmosphere.</p>
+          <p>Every dish on our menu tells a story. From our signature chicken recipe passed down through generations to our modern take on sushi that incorporates local flavors, we're dedicated to offering a unique dining experience.</p>
+          <p>Our chefs travel regularly to discover new techniques and ingredients, ensuring our menu evolves while maintaining the quality and consistency our guests expect. We believe that great food has the power to bring people together and create lasting memories.</p>
+        </div>
+        <div class="col-lg-6">
+          <div class="long-section-img">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Restaurant Interior">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <h5><i class="fas fa-utensils"></i> Food, LLC</h5>
+          <p>Premium dining experience with a focus on quality ingredients, innovative recipes, and exceptional service.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-tripadvisor"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <h5>Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#chicken">Chicken Specialties</a></li>
+            <li><a href="#beef">Beef Selection</a></li>
+            <li><a href="#sushi">Sushi Collection</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-4 col-md-12 mb-4">
+          <h5>Contact Us</h5>
+          <ul class="footer-links">
+            <li><i class="fas fa-map-marker-alt me-2"></i> 123 Gourmet Street, Food City</li>
+            <li><i class="fas fa-phone me-2"></i> (555) 123-4567</li>
+            <li><i class="fas fa-envelope me-2"></i> info@foodllc.com</li>
+            <li><i class="fas fa-clock me-2"></i> Mon-Sun: 11am - 11pm</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        <p>&copy; 2023 Food, LLC. All rights reserved. | Designed with <i class="fas fa-heart text-danger"></i> for food lovers</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <a href="#top" id="back-to-top" class="btn btn-primary rounded-circle" style="display: none; position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; z-index: 1000;">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Toggle mobile menu
+    document.getElementById("menu-btn").onclick = function(e) {
+      e.preventDefault();
+      let menu = document.getElementById("mobile-menu");
+      menu.classList.toggle("show");
+    }
+    
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.mobile-menu-item').forEach(item => {
+      item.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.remove('show');
+      });
+    });
+    
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+      
+      // Show/hide back to top button
+      const backToTopBtn = document.getElementById('back-to-top');
+      if (window.scrollY > 300) {
+        backToTopBtn.style.display = 'flex';
+        backToTopBtn.style.alignItems = 'center';
+        backToTopBtn.style.justifyContent = 'center';
+      } else {
+        backToTopBtn.style.display = 'none';
+      }
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        if(this.getAttribute('href') === '#') return;
+        
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if(targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // Initialize tooltips
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+  </script>
+</body>
+</html>
